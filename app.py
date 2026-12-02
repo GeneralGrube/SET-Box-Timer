@@ -533,6 +533,7 @@ def _show_upload_controls() -> None:
         type="primary",
         key="upload_session",
         disabled=_survey_enabled() and not _study_ids_complete(),
+        width="stretch",
     ):
         _upload_session()
     if st.session_state.upload_error:
