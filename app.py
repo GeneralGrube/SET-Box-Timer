@@ -1254,6 +1254,13 @@ def _show_persistence_status() -> None:
         )
 
 
+def _persistent_storage_available() -> bool:
+    return bool(
+        st.session_state.storage_loaded
+        and st.session_state.storage_mode in {"local", "sheets"}
+    )
+
+
 def main() -> None:
     _ensure_state()
     if st.session_state.deployment_mode is None:
@@ -1286,11 +1293,20 @@ def main() -> None:
                     text_alignment="center",
                     )
         
+        survey_available = _persistent_storage_available()
+        if not survey_available:
+            st.session_state.selected_survey_enabled = False
+            st.session_state.survey_enabled = False
         st.session_state.setdefault(
             "survey_enabled",
             st.session_state.selected_survey_enabled,
         )
-        st.toggle(tr("survey_enabled"), key="survey_enabled", help=tr("survey_idle_info"))
+        st.toggle(
+            tr("survey_enabled"),
+            key="survey_enabled",
+            help=tr("survey_idle_info"),
+            disabled=not survey_available,
+        )
         st.session_state.selected_survey_enabled = bool(
             st.session_state.survey_enabled
         )
