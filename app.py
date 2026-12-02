@@ -51,7 +51,7 @@ VIDEO_DIRECTORY = PROJECT_ROOT / "assets" / "videos"
 SURVEY_QR_PATH = PROJECT_ROOT / "assets" / "survey_QR.svg"
 REPOSITORY_URL = os.environ.get(
     "SETBOX_REPOSITORY_URL",
-    "https://github.com/OWNER/REPOSITORY",
+    "https://github.com/GeneralGrube/SET-Box-Timer",
 ).rstrip("/")
 README_URL = os.environ.get(
     "SETBOX_README_URL",
