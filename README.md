@@ -34,7 +34,7 @@ If that file is absent, leave `STREAMLIT_SECRETS_FILES` unset. For a hosted depl
 
 ## High-score availability
 
-The app detects common hosted environments, including Streamlit Community Cloud, Google Cloud Run, Azure App Service, Heroku, Render, Fly.io, Railway, Vercel, and Hugging Face Spaces. If your deployment is not detected automatically, set `SETBOX_DEPLOYMENT` to `online` or `local`:
+The app detects common hosted environments, including Streamlit Community Cloud, Google Cloud Run, Azure App Service, Heroku, Render, Fly.io, Railway, Vercel, Hugging Face Spaces, Replit, GitHub Codespaces, and Kubernetes. It also treats access through a non-local browser URL as online. If your deployment is not detected automatically, set `SETBOX_DEPLOYMENT` to `online` or `local`:
 
 ```powershell
 $env:SETBOX_DEPLOYMENT = "online"

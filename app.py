@@ -4,6 +4,7 @@ import os
 from collections.abc import Mapping
 from pathlib import Path
 from typing import Any
+from urllib.parse import urlparse
 from uuid import uuid4
 
 import pandas as pd
@@ -96,8 +97,23 @@ def _deployment_mode() -> str:
         "RAILWAY_ENVIRONMENT",
         "VERCEL",
         "SPACE_ID",
+        "REPL_ID",
+        "REPLIT_DEPLOYMENT",
+        "GITHUB_CODESPACE_TOKEN",
+        "KUBERNETES_SERVICE_HOST",
     )
-    if any(os.environ.get(marker) for marker in hosting_markers):
+    codespaces_flag = os.environ.get("CODESPACES", "").strip().casefold()
+    if codespaces_flag in {"1", "true", "yes", "on"} or any(
+        os.environ.get(marker) for marker in hosting_markers
+    ):
+        return "online"
+    access_url = st.context.url
+    hostname = urlparse(access_url).hostname if access_url else None
+    if hostname and hostname.casefold() not in {
+        "localhost",
+        "127.0.0.1",
+        "::1",
+    }:
         return "online"
     return "local"
 
